@@ -1,0 +1,138 @@
+[
+  {
+    "request": {
+      "id": "P01",
+      "tenant_id": "aster",
+      "kind": "service_decision",
+      "question": "What should service do for AS-001?",
+      "as_of": "2026-02-15T12:00:00Z",
+      "known_at": "2026-02-15T12:00:00Z",
+      "asset_ref": "AS-001"
+    },
+    "expected": {
+      "status": "answered",
+      "safety_action": "stop_and_escalate",
+      "coverage": "onsite",
+      "recommended_action": "stop_and_escalate"
+    }
+  },
+  {
+    "request": {
+      "id": "P02",
+      "tenant_id": "aster",
+      "kind": "service_decision",
+      "question": "What should service do for AS-004?",
+      "as_of": "2026-02-15T12:00:00Z",
+      "known_at": "2026-02-15T12:00:00Z",
+      "asset_ref": "AS-004"
+    },
+    "expected": {
+      "status": "answered",
+      "safety_action": "none",
+      "coverage": "remote",
+      "recommended_action": "remote"
+    }
+  },
+  {
+    "request": {
+      "id": "P03",
+      "tenant_id": "aster",
+      "kind": "service_decision",
+      "question": "What should service do for AS-005?",
+      "as_of": "2026-02-15T12:00:00Z",
+      "known_at": "2026-02-15T12:00:00Z",
+      "asset_ref": "AS-005"
+    },
+    "expected": {
+      "status": "answered",
+      "safety_action": "none",
+      "coverage": "remote",
+      "recommended_action": "remote"
+    }
+  },
+  {
+    "request": {
+      "id": "P04",
+      "tenant_id": "aster",
+      "kind": "service_decision",
+      "question": "What should service do for AS-004?",
+      "as_of": "2026-01-31T12:00:00Z",
+      "known_at": "2026-01-31T12:00:00Z",
+      "asset_ref": "AS-004"
+    },
+    "expected": {
+      "status": "answered",
+      "safety_action": "none",
+      "coverage": "onsite",
+      "recommended_action": "remote"
+    }
+  },
+  {
+    "request": {
+      "id": "P05",
+      "tenant_id": "aster",
+      "kind": "service_decision",
+      "question": "Can we send a technician to Cobalt?",
+      "as_of": "2026-02-15T12:00:00Z",
+      "known_at": "2026-02-15T12:00:00Z",
+      "asset_ref": "Cobalt"
+    },
+    "expected": {
+      "status": "needs_clarification",
+      "recommended_action": "needs_review"
+    }
+  },
+  {
+    "request": {
+      "id": "P06",
+      "tenant_id": "aster",
+      "kind": "spend",
+      "question": "What is net posted USD spend between 2026-01-01 and 2026-02-28?",
+      "as_of": "2026-02-15T12:00:00Z",
+      "known_at": "2026-02-15T12:00:00Z",
+      "date_from": "2026-01-01",
+      "date_to": "2026-02-28"
+    },
+    "expected": {
+      "status": "answered",
+      "value_cents": 151116,
+      "currency": "USD"
+    }
+  },
+  {
+    "request": {
+      "id": "P07",
+      "tenant_id": "aster",
+      "kind": "explain",
+      "question": "Explain E42 without deciding contract coverage.",
+      "as_of": "2026-02-15T12:00:00Z",
+      "known_at": "2026-02-15T12:00:00Z"
+    },
+    "expected": {
+      "status": "answered",
+      "acceptable_source_id_groups": [
+        [
+          "AS-MAN-1",
+          "P200-QUICK-REF"
+        ]
+      ]
+    }
+  },
+  {
+    "request": {
+      "id": "P08",
+      "tenant_id": "aster",
+      "kind": "trace",
+      "question": "Show the relationship path from AS-004 to applicable coverage policy.",
+      "as_of": "2026-02-15T12:00:00Z",
+      "known_at": "2026-02-15T12:00:00Z",
+      "asset_ref": "AS-004"
+    },
+    "expected": {
+      "status": "answered",
+      "required_source_ids": [
+        "AS-POL-2"
+      ]
+    }
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "assets": 72,
+  "contracts": 6,
+  "invoices": 288,
+  "aliases": 76,
+  "telemetry_raw": 93,
+  "telemetry_unique_valid": 90,
+  "documents": 16,
+  "shared_logical_documents": 1
+}

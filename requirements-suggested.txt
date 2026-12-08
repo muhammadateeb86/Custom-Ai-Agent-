@@ -1,0 +1,13 @@
+# Choose what you use, then freeze exact successful versions. Not a tested lockfile.
+numpy>=1.26,<3
+torch>=2.6,<3
+transformers>=4.48,<5
+safetensors>=0.4,<1
+tokenizers>=0.20,<1
+sentence-transformers>=3,<6
+qdrant-client>=1.12,<2
+rdflib>=7,<8
+pyshacl>=0.29,<1
+scikit-learn>=1.4,<2
+pytest>=8,<10
+# Optional: polars; pypdf or docling; peft; pyiceberg[sql-sqlite,pyarrow]

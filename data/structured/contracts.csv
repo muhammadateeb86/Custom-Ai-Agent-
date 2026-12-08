@@ -1,0 +1,7 @@
+tenant_id,contract_id,starts_on,ends_on,onsite,currency,source_id
+aster,AS-gold,2025-01-01,2026-12-31,1,USD,contract:aster:gold
+aster,AS-remote,2025-01-01,2026-12-31,0,USD,contract:aster:remote
+aster,AS-ended,2025-01-01,2026-02-15,1,USD,contract:aster:ended
+boreal,BO-gold,2025-01-01,2026-12-31,1,USD,contract:boreal:gold
+boreal,BO-remote,2025-01-01,2026-12-31,0,USD,contract:boreal:remote
+boreal,BO-ended,2025-01-01,2025-12-31,1,USD,contract:boreal:ended

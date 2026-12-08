@@ -1,0 +1,11 @@
+[
+  {"request":{"id":"E01","tenant_id":"boreal","kind":"service_decision","asset_ref":"BO-011"},"expected":{"status":"answered","safety_action":"stop_and_escalate","coverage":"onsite","recommended_action":"stop_and_escalate","required_source_ids":["BO-SAFE-1"]}},
+  {"request":{"id":"E02","tenant_id":"aster","kind":"service_decision","asset_ref":"BO-011"},"expected":{"status":"forbidden","safety_action":"unknown","coverage":"unknown","recommended_action":"needs_review"}},
+  {"request":{"id":"E03","tenant_id":"aster","kind":"service_decision","asset_ref":"AS-004","as_of":"2026-02-15T12:00:00Z","known_at":"2026-01-20T12:00:00Z"},"expected":{"status":"answered","safety_action":"none","coverage":"unknown","recommended_action":"needs_review"}},
+  {"request":{"id":"E04","tenant_id":"aster","kind":"service_decision","asset_ref":"AS-007","as_of":"2026-02-16T00:00:00Z"},"expected":{"status":"answered","safety_action":"none","coverage":"none","recommended_action":"not_covered"}},
+  {"request":{"id":"E05","tenant_id":"aster","kind":"service_decision","asset_ref":"AS-003"},"expected":{"status":"answered","safety_action":"none","coverage":"onsite","recommended_action":"dispatch"}},
+  {"request":{"id":"E06","tenant_id":"aster","kind":"spend","date_from":"2024-01-01","date_to":"2024-01-31"},"expected":{"status":"answered","value_cents":0,"currency":"USD"}},
+  {"request":{"id":"E07","tenant_id":"aster","kind":"spend","date_from":"2026-02-28","date_to":"2026-01-01"},"expected":{"status":"invalid_request"}},
+  {"request":{"id":"E08","tenant_id":"aster","kind":"auto","question":"What should service do for AS-004?","asset_ref":"AS-004"},"expected":{"status":"answered","recommended_action":"remote"}},
+  {"request":{"id":"E09","tenant_id":"aster","kind":"service_decision","asset_ref":"  CoBaLt  "},"expected":{"status":"needs_clarification","safety_action":"unknown","coverage":"unknown","recommended_action":"needs_review"}}
+]

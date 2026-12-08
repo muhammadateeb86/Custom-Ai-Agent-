@@ -1,0 +1,76 @@
+{
+  "assessment_version": "SEP-1.0",
+  "candidate_id": "Ateeb",
+  "actual_focused_hours": 4,
+  "effort_note": "Candidate reported 4 focused hours on 2026-11-19; update this number if more personal effort occurs before sending. Assistant elapsed time is not included.",
+  "agreed_start_time": null,
+  "deadline_note": "No start time had been agreed with Synapse AI when this archive was prepared; no due time is claimed.",
+  "python_version": "3.11.4",
+  "hardware": "Windows 10 build 26300; Intel Core i5-13420H; 12 logical CPUs; 16 GB RAM; CPU only",
+  "commands": {
+    "build": "python -m solution.cli build --data data --out artifacts",
+    "train": "python -m solution.cli train --train data/training/router_train.jsonl --dev data/training/router_dev.jsonl --out artifacts/router",
+    "ask": "python -m solution.cli ask --artifacts artifacts --request examples/request.json --response artifacts/response.json",
+    "evaluate": "python -m solution.cli evaluate --artifacts artifacts --cases eval/public_cases.json --out artifacts/eval",
+    "benchmark": "python -m solution.cli benchmark --artifacts artifacts --out artifacts/benchmark.json",
+    "tests": "python -m unittest discover -s tests -v",
+    "video": "python tools/make_demo.py --artifacts artifacts --out demo.mp4"
+  },
+  "components": {
+    "ingestion": "complete",
+    "sql": "complete",
+    "ontology_shapes": "complete",
+    "graph": "complete",
+    "vector": "complete_with_equivalent_backend",
+    "fine_tuning": "complete_negative_result",
+    "integration": "complete",
+    "evals": "complete_on_public_and_authored_cases",
+    "benchmarks": "complete_on_local_cpu",
+    "video_demo": "complete_captioned_evidence_walkthrough",
+    "optional_depth": "not_attempted"
+  },
+  "model_revisions": {
+    "router_base": "prajjwal1/bert-tiny@6f75de8b60a9f8a2fdf7b69cbd86d9e64bcb3837",
+    "embedding": "sentence-transformers/all-MiniLM-L6-v2@c9745ed1d9f207416be6d2e6f8de32d1f16199bf"
+  },
+  "known_failures": [
+    "The trained router underperformed the keyword baseline on dev and the authored challenge set, and missed every dev clarify example.",
+    "Qdrant local import was blocked by Windows Application Control; persisted SQLite exact-cosine search is the documented equivalent for 489 vectors.",
+    "Derived stores are rebuilt automatically after input changes; an optimized incremental update algorithm was not implemented.",
+    "Public cases are only eight examples and contain no Boreal requests; production reliability and completeness are unmeasured."
+  ],
+  "sources_and_licenses": [
+    {
+      "source": "Synthetic assessment data and starter code",
+      "license": "MIT",
+      "reference": "LICENSE_DATA.md"
+    },
+    {
+      "source": "prajjwal1/bert-tiny",
+      "license": "MIT",
+      "reference": "https://huggingface.co/prajjwal1/bert-tiny"
+    },
+    {
+      "source": "sentence-transformers/all-MiniLM-L6-v2",
+      "license": "Apache-2.0",
+      "reference": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+    }
+  ],
+  "evidence_paths": {
+    "ingestion": "artifacts/ingestion_report.json",
+    "quarantine": "artifacts/quarantine.json",
+    "graph_validation": "artifacts/graph_validation.json",
+    "invalid_fixture_validation": "artifacts/fixture_validation.json",
+    "vector_metadata": "artifacts/index_metadata.json",
+    "router_checkpoint_hashes": "artifacts/router/checkpoint_sha256.json",
+    "router_weight_change": "artifacts/router/pretrained_weight_change.json",
+    "public_evaluation": "artifacts/eval/",
+    "edge_evaluation": "artifacts/edge_eval/",
+    "ablations": "artifacts/ablations/",
+    "benchmark": "artifacts/benchmark.json",
+    "regression": "artifacts/regression/auto_route_regression.json",
+    "update": "artifacts/update_experiment.json",
+    "video": "demo.mp4",
+    "archive_smoke": "artifacts/archive_smoke.json"
+  }
+}

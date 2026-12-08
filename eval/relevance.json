@@ -1,0 +1,10 @@
+{
+  "P01": {"support_source_ids": ["asset:AS-001", "contract:aster:gold", "AS-POL-2", "AS-SAFE-1", "event:AS-001:fault:r1"], "retrieval_source_ids": ["AS-POL-2", "AS-SAFE-1"]},
+  "P02": {"support_source_ids": ["asset:AS-004", "contract:aster:gold", "AS-POL-2", "event:AS-004:fault:r1"], "retrieval_source_ids": ["AS-POL-2"]},
+  "P03": {"support_source_ids": ["asset:AS-005", "contract:aster:remote", "AS-POL-2", "event:AS-005:fault:r1"], "retrieval_source_ids": ["AS-POL-2"]},
+  "P04": {"support_source_ids": ["asset:AS-004", "contract:aster:gold", "AS-POL-1"], "retrieval_source_ids": ["AS-POL-1"]},
+  "P05": {"support_source_ids": [], "retrieval_source_ids": []},
+  "P06": {"support_source_ids": [], "retrieval_source_ids": []},
+  "P07": {"support_source_ids": ["AS-MAN-1"], "retrieval_source_ids": ["AS-MAN-1"]},
+  "P08": {"support_source_ids": ["asset:AS-004", "contract:aster:gold", "AS-POL-2"], "retrieval_source_ids": []}
+}

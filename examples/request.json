@@ -1,0 +1,9 @@
+{
+  "id": "demo",
+  "tenant_id": "asterop",
+  "kind": "service_decision",
+  "question": "What should service do for AS-001?",
+  "asset_ref": "AS-001",
+  "as_of": "2026-02-15T12:00:00Z",
+  "known_at": "2026-02-15T12:00:00Z"
+}

@@ -1,0 +1,21 @@
+Subject: Synapse AI — AI/ML Platform Engineer take-home (24-hour window)
+
+Hi [Candidate],
+
+Please complete the attached Service Evidence Challenge. Your submission is due [DATE, TIME, TIME ZONE], 24 hours after the agreed start. Plan for 8–12 focused hours; stop at 16, record actual effort, and label unfinished work. Please request a timing accommodation before starting if needed.
+
+Build a small, auditable service decision workbench across SQL, documents, an ontology/knowledge graph, vector retrieval, and a genuinely fine-tuned small model. Everything required can run on CPU with public models and no paid account. AI-assisted development is welcome; verification and judgment are yours.
+
+Read README.md, BUSINESS_RULES.md and TASKS.md first. The attached SUBMISSION.md gives the exact evidence checklist. Return one ZIP or private archive containing:
+1. Runnable source, tests, RUN.md and exact environment/model revisions.
+2. Ontology/SHACL, ingestion/quarantine/index reports and provenance.
+3. Trained tiny-model weights/tokenizer (or adapter + exact base), real training logs/config/checksums and pretrained-weight change evidence.
+4. Per-example evaluation outputs, baseline vs trained router, fair retrieval/graph ablations, benchmark raw data and regression evidence.
+5. DECISIONS.md, AI_USE.md, PRODUCTION_TRANSFER.md and an honest submission_manifest.json.
+
+No UI, public deployment, paid API, GPU, video or full git history is required. One depth experiment is optional. Be prepared to trace an answer and make one small change in a follow-up review. Please do not send credentials or customer data.
+
+Reply with your submission or any clarification questions. For ambiguities, record your interpretation rather than inventing permission to act.
+
+Thank you,
+Synapse AI hiring team

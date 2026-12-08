@@ -1,0 +1,22 @@
+{
+  "assessment_version": "SEP-1.0",
+  "candidate_id": "YOUR_ID",
+  "actual_focused_hours": null,
+  "python_version": "",
+  "hardware": "",
+  "commands": {},
+  "components": {
+    "ingestion": "not_run",
+    "sql": "not_run",
+    "ontology_shapes": "not_run",
+    "graph": "not_run",
+    "vector": "not_run",
+    "fine_tuning": "not_run",
+    "integration": "not_run",
+    "evals": "not_run",
+    "benchmarks": "not_run",
+    "optional_depth": "not_attempted"
+  },
+  "known_failures": [],
+  "sources_and_licenses": []
+}

@@ -1,0 +1,15 @@
+@prefix ex: <https://example.invalid/service#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:fixture:asset:a> a ex:Asset ; ex:tenantId "aster" ; ex:sourceId "asset:fixture-a" ;
+  ex:hasContract <urn:fixture:contract:a> ; ex:hasTelemetryEvent <urn:fixture:event:a> .
+<urn:fixture:contract:a> a ex:Contract ; ex:tenantId "aster" ;
+  ex:sourceId "contract:fixture-a" ; ex:coveredByPolicy <urn:fixture:policy:a> .
+<urn:fixture:policy:a> a ex:Policy, ex:Document ; ex:tenantId "aster" ;
+  ex:sourceId "POL-FIXTURE" ;
+  ex:contentHash "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" ;
+  ex:effectiveFrom "2026-01-01"^^xsd:date ;
+  ex:recordedAt "2026-01-01T00:00:00Z"^^xsd:dateTime .
+<urn:fixture:event:a> a ex:TelemetryEvent ; ex:tenantId "aster" ;
+  ex:sourceId "event:fixture-a" ; ex:eventTime "2026-01-02T00:00:00Z"^^xsd:dateTime ;
+  ex:recordedAt "2026-01-02T00:01:00Z"^^xsd:dateTime .

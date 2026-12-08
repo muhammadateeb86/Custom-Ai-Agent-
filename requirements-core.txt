@@ -1,0 +1,8 @@
+rdflib==7.6.0
+pyshacl==0.40.2
+numpy==2.4.6
+torch==2.6.0+cpu
+transformers==4.48.3
+sentence-transformers==3.4.1
+scikit-learn==1.9.1
+psutil==7.2.2

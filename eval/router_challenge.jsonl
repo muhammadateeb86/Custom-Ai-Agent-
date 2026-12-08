@@ -1,0 +1,10 @@
+{"id":"C01","text":"For this tenant, give the net dollar cents on posted January invoices after credits, with no document interpretation.","label":"sql"}
+{"id":"C02","text":"How many registered machines in the EU have a Gold contract row? Use the database snapshot.","label":"sql"}
+{"id":"C03","text":"In ordinary words, what does alarm E42 tell a technician to check first?","label":"semantic"}
+{"id":"C04","text":"Read the official field policy and explain the meaning of its remote-only clause, without deciding a specific asset.","label":"semantic"}
+{"id":"C05","text":"Walk the stored links from a pump node to the agreement node and name each relationship.","label":"graph"}
+{"id":"C06","text":"Which evidence node is connected to the contract for asset AS-004? Return the relationship chain.","label":"graph"}
+{"id":"C07","text":"A P200 in lot L7 has a live fault; work out the safe service action using its contract, current policy and linked notice.","label":"hybrid"}
+{"id":"C08","text":"For the EU pump on the Gold plan, is a site visit justified today after checking the current edition and event revisions?","label":"hybrid"}
+{"id":"C09","text":"I said the Cobalt pump, but that name belongs to two machines here. Which one should you use?","label":"clarify"}
+{"id":"C10","text":"Decide the repair eligibility for the item shown in my missing attachment; I provided no asset reference.","label":"clarify"}

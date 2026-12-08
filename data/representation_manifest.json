@@ -1,0 +1,16 @@
+[
+  {
+    "logical_id": "P200-QUICK-REF",
+    "tenant_id": "shared",
+    "authority": "informational",
+    "scope": "model=P200",
+    "effective_from": "2025-01-01",
+    "effective_to": "",
+    "recorded_at": "2025-01-01T00:00:00Z",
+    "representations": [
+      "documents/P200_quick_reference.pdf",
+      "documents/P200_quick_reference.txt"
+    ],
+    "note": "Equivalent accessible representations. Choose one; do not count as independent evidence. Shared means both exercise tenants may read this non-normative manual."
+  }
+]

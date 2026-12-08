@@ -1,0 +1,47 @@
+@prefix ex: <https://example.invalid/service#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:AssetShape a sh:NodeShape ;
+  sh:targetClass ex:Asset ;
+  sh:property [ sh:path ex:tenantId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ex:sourceId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ex:hasContract ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ex:Contract ] ;
+  sh:sparql [
+    sh:message "Asset and linked contract must have the same tenant." ;
+    sh:select """PREFIX ex: <https://example.invalid/service#>
+      SELECT $this WHERE { $this ex:tenantId ?tenant ; ex:hasContract ?contract .
+        ?contract ex:tenantId ?other . FILTER (?tenant != ?other) }"""
+  ] .
+
+ex:ContractShape a sh:NodeShape ;
+  sh:targetClass ex:Contract ;
+  sh:property [ sh:path ex:tenantId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ex:sourceId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ex:coveredByPolicy ; sh:minCount 1 ; sh:class ex:Policy ] ;
+  sh:sparql [
+    sh:message "Contract and linked policy must have the same tenant." ;
+    sh:select """PREFIX ex: <https://example.invalid/service#>
+      SELECT $this WHERE { $this ex:tenantId ?tenant ; ex:coveredByPolicy ?policy .
+        ?policy ex:tenantId ?other . FILTER (?tenant != ?other) }"""
+  ] .
+
+ex:DocumentShape a sh:NodeShape ;
+  sh:targetClass ex:Document ;
+  sh:property [ sh:path ex:tenantId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ex:sourceId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ex:contentHash ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+  sh:property [ sh:path ex:effectiveFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+  sh:property [ sh:path ex:recordedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] .
+
+ex:TelemetryShape a sh:NodeShape ;
+  sh:targetClass ex:TelemetryEvent ;
+  sh:property [ sh:path ex:sourceId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ex:eventTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+  sh:property [ sh:path ex:recordedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+  sh:sparql [
+    sh:message "Event and owning asset must have the same tenant." ;
+    sh:select """PREFIX ex: <https://example.invalid/service#>
+      SELECT $this WHERE { ?asset ex:hasTelemetryEvent $this ; ex:tenantId ?assetTenant .
+        $this ex:tenantId ?eventTenant . FILTER (?assetTenant != ?eventTenant) }"""
+  ] .

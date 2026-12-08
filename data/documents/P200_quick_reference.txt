@@ -1,0 +1,1 @@
+P200 E42 indicates a pressure sensor anomaly. Check wiring and calibration. This manual does not grant coverage.

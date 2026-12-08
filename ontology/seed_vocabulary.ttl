@@ -1,0 +1,34 @@
+@prefix ex: <https://example.invalid/service#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ServiceEvidence a owl:Ontology ;
+  rdfs:comment "Tenant-qualified evidence graph. Dates and scope are checked by the decision code, not inferred by OWL." .
+
+ex:Asset a owl:Class .
+ex:Contract a owl:Class .
+ex:Evidence a owl:Class .
+ex:Document a owl:Class ; rdfs:subClassOf ex:Evidence .
+ex:Policy a owl:Class ; rdfs:subClassOf ex:Document .
+ex:SafetyNotice a owl:Class ; rdfs:subClassOf ex:Document .
+ex:TelemetryEvent a owl:Class ; rdfs:subClassOf ex:Evidence .
+ex:Assertion a owl:Class ; rdfs:comment "Provenance for a materialized relationship." .
+
+ex:hasContract a owl:ObjectProperty ; rdfs:domain ex:Asset ; rdfs:range ex:Contract .
+ex:coveredByPolicy a owl:ObjectProperty ; rdfs:domain ex:Contract ; rdfs:range ex:Policy .
+ex:subjectToSafetyNotice a owl:ObjectProperty ; rdfs:domain ex:Asset ; rdfs:range ex:SafetyNotice .
+ex:hasTelemetryEvent a owl:ObjectProperty ; rdfs:domain ex:Asset ; rdfs:range ex:TelemetryEvent .
+ex:assertionSubject a owl:ObjectProperty ; rdfs:domain ex:Assertion .
+ex:assertionPredicate a owl:ObjectProperty ; rdfs:domain ex:Assertion .
+ex:assertionObject a owl:ObjectProperty ; rdfs:domain ex:Assertion .
+
+ex:tenantId a owl:DatatypeProperty ; rdfs:range xsd:string .
+ex:sourceId a owl:DatatypeProperty ; rdfs:range xsd:string .
+ex:contentHash a owl:DatatypeProperty ; rdfs:range xsd:string .
+ex:effectiveFrom a owl:DatatypeProperty ; rdfs:range xsd:date .
+ex:effectiveTo a owl:DatatypeProperty ; rdfs:range xsd:date .
+ex:recordedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+ex:eventTime a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+ex:authority a owl:DatatypeProperty ; rdfs:range xsd:string .
+ex:scope a owl:DatatypeProperty ; rdfs:range xsd:string .
